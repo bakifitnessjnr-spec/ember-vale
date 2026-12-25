@@ -70,9 +70,24 @@ function resize() { renderer.setSize(innerWidth, innerHeight, false); composer.s
 addEventListener('resize', resize); resize();
 
 // ---------------- loading ----------------
+// Slow or patchy connections drop requests: fetch each file completely, retrying a few times before giving up.
+const plainFetch = window.fetch.bind(window);
+window.fetch = async (input, init) => {
+  for (let n = 0; ; n++) {
+    try {
+      const r = await plainFetch(input, init);
+      if (r.status >= 500) throw new Error('server error ' + r.status);
+      const body = await r.blob();
+      return new Response(body, { status: r.status || 200, statusText: r.statusText, headers: r.headers });
+    } catch (e) {
+      if (n >= 4) throw e;
+      await new Promise(done => setTimeout(done, 1000 * 2 ** n));
+    }
+  }
+};
 const manager = new THREE.LoadingManager();
 manager.onError = u => console.warn('could not load', u);
-manager.onProgress = (u, a, b) => { $('load').textContent = `Loading the valley… ${Math.round(a / b * 100)}%`; };
+manager.onProgress = (u, a, b) => { $('load').textContent = `Loading the valley (about 10 MB)… ${Math.round(a / b * 100)}%`; };
 const texL = new THREE.TextureLoader(manager);
 const tex = (f, srgb = true, rep = 1) => { const t = texL.load('assets/' + f); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.repeat.set(rep, rep); if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t; };
 const draco = new DRACOLoader(manager).setDecoderPath('assets/draco/').setDecoderConfig({ type: 'js' });
@@ -471,4 +486,4 @@ function frame(now) {
     step(n = 1, dt = 0.05) { for (let i = 0; i < n; i++) update(dt); composer.render(); },
     interact, info: () => ({ ...renderer.info.render, geos: renderer.info.memory.geometries }),
   };
-})().catch(e => { console.error(e); $('load').textContent = 'Could not load the game: ' + e.message; });
+})().catch(e => { console.error(e); $('load').textContent = 'The download was interrupted. Tap here to try again.'; $('load').style.cursor = 'pointer'; $('load').onclick = () => location.reload(); });
