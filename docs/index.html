@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>Ember Vale</title>
+<meta name="claude:search" content="Ember Vale is a third-person 3D adventure played in the browser. You walk a forest valley with a lake and stone ruins, collect three embers and relight a beacon tower."><style>
+html,body{margin:0;height:100%;overflow:hidden;background:#14110d;color:#f6eddc;font:16px/1.45 Georgia,'Times New Roman',serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+[hidden]{display:none!important}
+#title,#end{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;background:radial-gradient(ellipse at center,rgba(10,8,6,.25),rgba(10,8,6,.75))}
+h1{font-size:clamp(38px,9vw,84px);margin:0;font-weight:400;letter-spacing:.14em;text-shadow:0 4px 30px #000}
+p{margin:0;max-width:520px;text-shadow:0 1px 6px #000}
+button{font:inherit;color:#1b130a;background:#f4c376;border:0;border-radius:40px;padding:12px 30px;cursor:pointer}
+#hud div,#hud{pointer-events:none;text-shadow:0 1px 5px #000}
+#goalbox{position:fixed;top:14px;left:16px;right:16px}#count{opacity:.8;font-size:14px}
+#way{position:fixed;top:12px;right:18px;text-align:center}#arrow{font-size:30px;color:#ffc46b;display:inline-block}
+#say{position:fixed;left:50%;bottom:17%;transform:translateX(-50%);width:min(600px,90vw);text-align:center;font-size:19px;opacity:0;transition:opacity .6s}#say.on{opacity:1}
+#act{position:fixed;left:50%;bottom:7%;transform:translateX(-50%);z-index:2}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud" hidden><div id="goalbox"><div id="goal"></div><div id="count"></div></div><div id="way"><span id="arrow">▲</span><div id="dist"></div></div><div id="say" aria-live="polite"></div></div>
+<button id="act" hidden></button>
+<div id="title"><h1>EMBER VALE</h1><p>The beacon has gone dark. Find three embers and light it again.</p><p id="load">Loading the valley…</p><button id="start" hidden>Enter the valley</button>
+<p style="font-size:13px;opacity:.75">Computer: W A S D to move, Shift to run, drag to look, E to use. Phone: left thumb moves, right thumb looks.</p></div>
+<div id="end" hidden><h1>THE VALE WAKES</h1><p id="endT"></p><button id="again">Play again</button><button id="more">Keep walking</button></div>
+<script type="module" src="game.js"></script></body></html>
