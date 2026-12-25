@@ -26,7 +26,7 @@ const HILL = { x: 74, z: -62 };
 const RUINS = { x: 52, z: 48 };
 const TOWER = { x: 0, z: -92 };
 const START = { x: 0, z: 62 };
-const PATHS = [[START, { x: 0, z: 0 }, TOWER], [{ x: 0, z: 0 }, RUINS], [{ x: 0, z: 0 }, { x: -30, z: -4 }], [{ x: 0, z: 0 }, HILL]];
+const PATHS = [[START, { x: 0, z: 0 }, TOWER], [{ x: 0, z: 0 }, RUINS], [{ x: 0, z: 0 }, { x: -33, z: 4 }], [{ x: 0, z: 0 }, HILL]];
 function pathDist(x, z) {
   let best = 1e9;
   for (const p of PATHS) for (let i = 1; i < p.length; i++) {
@@ -275,7 +275,7 @@ function buildRuins() {
 }
 
 // ---------------- embers to collect ----------------
-const EMBERS = [{ x: RUINS.x, z: RUINS.z, y: 1.9, where: 'the old stone circle' }, { x: -30.5, z: -4, y: 1.2, where: 'the lake shore' }, { x: HILL.x, z: HILL.z, y: 1.3, where: 'the top of the hill' }];
+const EMBERS = [{ x: RUINS.x, z: RUINS.z, y: 1.9, where: 'the old stone circle' }, { x: -33.5, z: 4.5, y: 1.2, where: 'the lake shore' }, { x: HILL.x, z: HILL.z, y: 1.3, where: 'the top of the hill' }];
 function buildEmbers() {
   for (const e of EMBERS) {
     const g = new THREE.Group(); g.position.set(e.x, height(e.x, e.z) + e.y, e.z);
